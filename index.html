@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mureithi Furnitures</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #C9A961;
+            --darkbrown: #5C4B36;
+            --bg: #FDFBF7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--darkbrown);
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold {
+            color: var(--gold) !important;
+        }
+
+        .bg-darkbrown {
+            background: var(--darkbrown) !important;
+        }
+
+        .border-gold {
+            border-color: var(--gold) !important;
+        }
+
+        .hero-curve {
+            clip-path: ellipse(120% 100% at 100% 50%);
+        }
+
+        @media (max-width: 768px) {
+            .hero-curve {
+                clip-path: none;
+            }
+        }
+
+        .product-card {
+            position: relative;
+        }
+
+        .product-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(92, 75, 54, 0.85);
+            color: white;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .icon-circle {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px auto;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px auto;
+            font-size: 20px;
+        }
+
+        .border-gold {
+            border-color: #C9A961 !important;
+        }
+
+        .hover-gold:hover {
+            color: #C9A961 !important;
+            transition: 0.3s;
+        }
+
+        .text-darkbrown {
+            color: #5C4B36 !important;
+        }
+
+        .text-gold {
+            color: #C9A961 !important;
+        }
+
+
+        .flicker-btn {
+            animation: flicker 2s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes flicker {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar .nav-link:hover {
+            color: #C9A961 !important;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #C9A961 !important;
+            color: #5C4B36 !important;
+            transition: 0.3s ease;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .accordion-button {
+            background: #FFFFFF;
+            color: #5C4B36;
+            border: 1px solid #EDE6DA;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: #5C4B36;
+            color: #FDFBF7;
+            box-shadow: none;
+        }
+
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.2rem rgba(201, 169, 97, 0.25);
+            border-color: #C9A961;
+        }
+
+        .accordion-button::after {
+            filter: brightness(0) saturate(100%) invert(32%) sepia(11%) saturate(1500%) hue-rotate(15deg);
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            filter: brightness(0) invert(1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container bg-white shadow-lg" style="max-width: 900px;">
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg sticky-top shadow-sm" style="background: white;">
+            <div class="container" style="max-width: 1100px;">
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    style="border: 1px solid #C9A961;">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Links -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto gap-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium text-gold" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium text-gold" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium text-gold" href="/products.html">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium text-gold" href="#services">Services</a>
+                        </li>
+                    </ul>
+
+                    <!-- CTA Button -->
+                    <a href="https://wa.me/254756025436" target="_blank"
+                        class="btn btn-sm ms-lg-3 mt-2 mt-lg-0 fw-semibold"
+                        style="background: rgb(168, 122, 4); color: #FDFBF7; border-radius: 50px;">
+                        <i class="fa-brands fa-whatsapp me-1"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <div class="row align-items-center g-0">
+            <!-- Left Text -->
+            <div class="col-md-6 p-4 p-md-5">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div
+                        class="rounded-circle border border-2 border-gold d-flex align-items-center justify-content-center">
+                        <img src="logo.jpeg" alt="logo" style="width:64px; height:64px;">
+                    </div>
+                    <div>
+                        <h1 class="font-playfair fw-bold mb-0" style="font-size: 3rem;">Mureithi </h1>
+                        <p class="text-uppercase small tracking-wide text-gold mb-0" style="letter-spacing: 2px;">
+                            Furnitures</p>
+                    </div>
+                </div>
+                <p class="text-uppercase small mb-4" style="letter-spacing: 2px;">COMFORT. QUALITY. STYLE.</p>
+
+                <h2 class="font-playfair fw-bold lh-sm">DESIGNED<br>
+                    <span class="fw-normal fs-4">FOR THE WAY</span> <br>
+                    <span class="font-playfair fst-italic text-gold">You Live.</span>
+                </h2>
+                <p class="small text-muted mt-3">Timeless design. Lasting quality.<br>Where Luxury meets Timeless
+                    Elegance.</p>
+
+                <!-- 3 Icons -->
+                <div class="row text-center mt-4 g-3">
+                    <div class="col-4">
+                        <div class="icon-circle"><i class="fa-solid fa-hammer"></i></div>
+                        <p class="small mb-0">QUALITY<br>CRAFTSMANSHIP</p>
+                    </div>
+                    <div class="col-4">
+                        <div class="icon-circle"><i class="fa-solid fa-check"></i></div>
+                        <p class="small mb-0">DURABLE &<br>RELIABLE</p>
+                    </div>
+                    <div class="col-4">
+                        <div class="icon-circle"><i class="fa-solid fa-house"></i></div>
+                        <p class="small mb-0">MADE FOR<br>YOUR HOME</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image with curve -->
+            <div class="col-md-6">
+                <img src="bed.jpeg" class="img-fluid w-100 h-50 hero-curve"
+                    style="object-fit: cover; min-height: 200px;" alt="Living Room">
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="row g-2 p-3 mt-5 mb-3">
+            <div class="col-6 col-md">
+                <div class="product-card">
+                    <img src="img1.jpeg" class="rounded-3 w-100" style="height: 200px; object-fit: cover;"
+                        alt="TV Console">
+                    <p class="product-label">TV CONSOLE</p>
+                </div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80" class="rounded-3 w-100"
+                        style="height: 200px; object-fit: cover;" alt="Kitchen">
+                    <p class="product-label">KITCHEN CABINET</p>
+                </div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="product-card">
+                    <img src="img11.jpeg" class="rounded-3 w-100" style="height: 200px; object-fit: cover;" alt="Bed">
+                    <p class="product-label">BED FRAME</p>
+                </div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="product-card">
+                    <img src="img3.jpeg" class="rounded-3 w-100" style="height: 200px; object-fit: cover;"
+                        alt="Wardrobe">
+                    <p class="product-label">WARDROBE</p>
+                </div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="product-card">
+                    <img src="img5.jpeg" class="rounded-3 w-100" style="height: 200px; object-fit: cover;"
+                        alt="Shoe Rack">
+                    <p class="product-label">SHOE & BAG RACK</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT US -->
+        <section id="about" class="py-5" style="background: #FDFBF7;">
+            <div class="container">
+                <div class="row align-items-center g-5">
+
+                    <!-- Left: Image -->
+                    <div class="col-md-6">
+                        <img src="img10.jpeg" class="img-fluid rounded-4 shadow flicker-btn" alt="Mirrordecor Workshop">
+                    </div>
+
+                    <!-- Right: Text -->
+                    <div class="col-md-6">
+                        <h3 class="font-playfair fw-bold mb-3 text-darkbrown">— ABOUT US —</h3>
+                        <h4 class="fw-semibold mb-3" style="color: #5C4B36;">Mureithi Furnitures</h4>
+
+                        <p class="text-muted">
+                            At <span class="fw-semibold" style="color: #5C4B36;">Mureithi Furnitures</span>,
+                            we believe your home should tell your story. We blend timeless craftsmanship with modern
+                            design
+                            to create furniture and decor pieces that are both beautiful and built to last.
+                        </p>
+
+                        <p class="text-muted">
+                            From custom interior designs that add elegance, to handcrafted beds, wardrobes, and TV
+                            consoles,
+                            every piece is made with quality materials and attention to detail right here in Kenya.
+                        </p>
+
+                        <!-- 3 Pillars -->
+                        <div class="row text-center mt-4 g-3">
+                            <div class="col-4">
+                                <div class="p-3 rounded-3" style="background: #5C4B36;">
+                                    <i class="fa-solid fa-hammer fa-xl text-gold mb-2"></i>
+                                    <p class="small text-white mb-0">Quality<br>Craftsmanship</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-3 rounded-3" style="background: #5C4B36;">
+                                    <i class="fa-solid fa-pen-ruler fa-xl text-gold mb-2"></i>
+                                    <p class="small text-white mb-0">Custom<br>Designs</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-3 rounded-3" style="background: #5C4B36;">
+                                    <i class="fa-solid fa-heart fa-xl text-gold mb-2"></i>
+                                    <p class="small text-white mb-0">Made With<br>Love</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="fst-italic mt-4" style="color: #C9A961;">
+                            "Good furniture, better living."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR SERVICES -->
+        <div class="p-4" id="services">
+            <h3 class="text-center font-playfair fw-bold mb-4">— OUR SERVICES —</h3>
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3">
+                    <div class="service-icon"><i class="fa-solid fa-pencil"></i></div>
+                    <p class="fw-semibold mb-1">CUSTOM DESIGN</p>
+                    <p class="small text-muted">Tailored furniture solutions that reflect your taste and space.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="service-icon"><i class="fa-solid fa-box"></i></div>
+                    <p class="fw-semibold mb-1">QUALITY MATERIALS</p>
+                    <p class="small text-muted">We use premium materials for strength, beauty and longevity.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="service-icon"><i class="fa-solid fa-user-gear"></i></div>
+                    <p class="fw-semibold mb-1">EXPERT CRAFTSMANSHIP</p>
+                    <p class="small text-muted">Skilled hands and careful attention to every detail in every piece.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <p class="fw-semibold mb-1">INSTALLATION & FINISHING</p>
+                    <p class="small text-muted">Professional installation with a perfect finishing touch.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="py-5" style="background: #FDFBF7;">
+            <div class="container" style="max-width: 900px;">
+
+                <h3 class="text-center font-playfair fw-bold mb-2" style="color: #5C4B36;">— FREQUENTLY ASKED QUESTIONS
+                    —</h3>
+                <p class="text-center text-muted mb-5">Got questions? We’ve got answers.</p>
+
+                <div class="accordion" id="faqAccordion">
+
+                    <!-- Q1 -->
+                    <div class="accordion-item mb-3 border-0 shadow-sm rounded-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button rounded-3 fw-semibold" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                                Do you do custom furniture designs?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes! We specialize in custom-made furniture. You can send us your dimensions, design
+                                ideas, or inspiration photos and we’ll craft it to fit your space perfectly.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="accordion-item mb-3 border-0 shadow-sm rounded-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#faq2">
+                                How long does production take?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Standard items take 7-10 working days. Custom pieces take 14-21 working days depending
+                                on complexity. We’ll always give you a clear timeline before we start.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="accordion-item mb-3 border-0 shadow-sm rounded-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Do you offer delivery and installation?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes. We deliver and install within Nairobi and surrounding areas. Delivery fees depend
+                                on location. For areas outside Nairobi, we can arrange transport at an extra cost.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="accordion-item mb-3 border-0 shadow-sm rounded-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#faq4">
+                                What materials do you use?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                We use high-quality MDF, hardwood, and premium fabrics. All our pieces are finished with
+                                durable paints and fittings to ensure longevity and a premium look.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="accordion-item mb-3 border-0 shadow-sm rounded-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#faq5">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                We accept M-Pesa Till, Bank Transfer, and Cash. For custom orders we require 50% deposit
+                                to begin production, and 50% on delivery.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER CONTACT -->
+        <div
+            class="bg-darkbrown text-white p-3 d-flex flex-column flex-md-row justify-content-between align-items-center rounded-top-4">
+            <div class="d-flex align-items-center gap-2 mb-3 mb-md-0">
+                <i class="fa-solid fa-location-dot fa-2xl text-gold"></i>
+                <div>
+                    <p class="small text-gold mb-0">LOCATION</p>
+                    <p class="fw-bold mb-0">Market Road, Point plaza Limuru</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="https://wa.me/254756025436" target="_blank"><i
+                        class="fa-brands fa-whatsapp fa-2xl text-gold"></i></a>
+                <div>
+                    <p class="small text-gold mb-0">CONTACT / WHATSAPP</p>
+                    <p class="fw-bold fs-5 mb-0">0756025436</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center font-playfair fst-italic text-gold py-3 fs-5 mb-0">— Good furniture, <span
+                class="fst-normal text-dark"> better living. —</span></p>
+
+        <hr class="my-4 border-gold opacity-75">
+
+        <!-- FOOTER -->
+        <footer class=" text-warning-emphasis pt-3 pb-3">
+            <div class="container">
+                <div class="row g-4 justify-content-between">
+
+                    <!-- Col 1: Links -->
+                    <div class="col-12 col-md-4 col-lg-3">
+                        <ul class="list-unstyled d-flex flex-column gap-2 small">
+                            <li><a href="#" class="text-decoration-none text-warning-emphasis hover-gold">Home
+                                    Portfolio</a>
+                            </li>
+                            <li><a href="#about" class="text-decoration-none text-warning-emphasis hover-gold">About
+                                    Us</a></li>
+                            <li><a href="/products.html"
+                                    class="text-decoration-none text-warning-emphasis hover-gold">Our
+                                    Products</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Col 2: Contact Info -->
+                    <div class="col-12 col-md-4 col-lg-4">
+                        <ul class="list-unstyled d-flex flex-column gap-2 small">
+                            <li><span class="">Hours:</span> Mon - Sat, 9:00 AM - 5:00 PM</li>
+                            <li><span class=""></span> info@mureithifurnitures.co.ke</li>
+                            <li><span class="">Payments:</span> Secure via Till Number</li>
+                        </ul>
+                    </div>
+
+                    <!-- Col 3: Legal + Socials -->
+                    <div class="col-12 col-md-4 col-lg-3">
+                        <ul class="list-unstyled d-flex flex-column gap-2 small">
+                            <li><a href="#" class="text-decoration-none text-warning-emphasis hover-gold">Terms of
+                                    Provision</a>
+                            </li>
+                            <li><a href="#" class="text-decoration-none text-warning-emphasis hover-gold">Privacy
+                                    Policy</a>
+                            </li>
+                            <li class="mt-2">
+                                <a href="https://www.tiktok.com/" target="_blank" class="me-3"><i
+                                        class="fa-brands fa-tiktok fa-lg text-warning-emphasis hover-gold"></i></a>
+                                <a href="https://www.facebook.com/" target="_blank" class="me-3"><i
+                                        class="fa-brands fa-facebook fa-lg text-warning-emphasis hover-gold"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank"><i
+                                        class="fa-brands fa-instagram fa-lg text-warning-emphasis hover-gold"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr class="border-gold opacity-25 my-4">
+
+                <!-- Copyright Centered -->
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <p class="small text-warning-emphasis mb-0">&copy; 2026 Mureithi Furnitures. All rights
+                            reserved.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
